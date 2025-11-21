@@ -1,0 +1,18 @@
+@@copilotGeneratedAction: 'True'
+**REGION Get list of Excel files from folder, open each Excel file and read all data
+Folder.GetFiles Folder: $'''C:\\Users\\usuario\\OneDrive\\Escritorio\\Universidad\\6to_semestre\\SistemasDeInformación\\Proyecto\\Pruebas''' FileFilter: $'''*.csv''' IncludeSubfolders: False FailOnAccessDenied: True SortBy1: Folder.SortBy.NoSort SortDescending1: False SortBy2: Folder.SortBy.NoSort SortDescending2: False SortBy3: Folder.SortBy.NoSort SortDescending3: False Files=> CSVFiles
+Excel.LaunchExcel.LaunchAndOpen Path: $'''C:\\Users\\usuario\\OneDrive\\Escritorio\\Universidad\\6to_semestre\\SistemasDeInformación\\Proyecto\\Clientes.xlsx''' Visible: True ReadOnly: False LoadAddInsAndMacros: False UseMachineLocale: False Instance=> GeneralInstance
+LOOP FOREACH ExcelFile IN CSVFiles
+    @@copilotGeneratedAction: 'True'
+Excel.LaunchExcel.LaunchAndOpen Path: ExcelFile.FullName Visible: True ReadOnly: False LoadAddInsAndMacros: False Instance=> ExcelInstance
+    Excel.ReadFromExcel.ReadAllCells Instance: ExcelInstance GetCellContentsMode: Excel.GetCellContentsMode.TypedValues FirstLineIsHeader: False RangeValue=> ExcelData
+    Variables.GenerateDataTableFromCSV.ReadPredefinedSeparator CSVText: ExcelData TrimFields: True FirstLineContainsColumnNames: True ReadFieldsAsText: True ColumnsSeparator: Variables.CSVColumnsSeparator.SystemDefault CSVTable=> CSVTable
+    Excel.GetFirstFreeColumnRow Instance: GeneralInstance FirstFreeColumn=> FirstFreeColumn FirstFreeRow=> FirstFreeRow
+    Excel.WriteToExcel.WriteCell Instance: GeneralInstance Value: CSVTable Column: 1 Row: FirstFreeRow
+    Excel.WriteToExcel.WriteCell Instance: GeneralInstance Value: $'''Pendiente''' Column: 17 Row: FirstFreeRow
+    Excel.CloseExcel.Close Instance: ExcelInstance
+@@copilotGeneratedAction: 'True'
+END
+Excel.CloseExcel.Close Instance: GeneralInstance
+@@copilotGeneratedAction: 'True'
+**ENDREGION
